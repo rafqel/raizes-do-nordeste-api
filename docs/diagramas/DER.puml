@@ -1,0 +1,131 @@
+@startuml DER_RaizesDoNordeste
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+
+entity "USUARIO" as usuario {
+  * id : UUID <<PK>>
+  --
+  nome : VARCHAR
+  email : VARCHAR <<UK>>
+  senha_hash : VARCHAR
+  perfil : ENUM
+  ativo : BOOLEAN
+  criado_em : TIMESTAMP
+}
+
+entity "UNIDADE" as unidade {
+  * id : UUID <<PK>>
+  --
+  nome : VARCHAR
+  endereco : VARCHAR
+  regiao : VARCHAR
+  tipo_cozinha : ENUM
+  horario : VARCHAR
+  ativo : BOOLEAN
+}
+
+entity "PRODUTO" as produto {
+  * id : UUID <<PK>>
+  --
+  nome : VARCHAR
+  categoria : VARCHAR
+  preco_base : NUMERIC(10,2)
+  sazonal : BOOLEAN
+  periodo_inicio : DATE
+  periodo_fim : DATE
+  ativo : BOOLEAN
+}
+
+entity "CARDAPIO_ITEM" as cardapio_item {
+  * id : UUID <<PK>>
+  --
+  unidade_id : UUID <<FK>>
+  produto_id : UUID <<FK>>
+  preco_local : NUMERIC(10,2)
+  disponivel : BOOLEAN
+}
+
+entity "PEDIDO" as pedido {
+  * id : UUID <<PK>>
+  --
+  cliente_id : UUID <<FK>>
+  unidade_id : UUID <<FK>>
+  canal : ENUM
+  status : ENUM
+  total : NUMERIC(10,2)
+  criado_em : TIMESTAMP
+}
+
+entity "ITEM_PEDIDO" as item_pedido {
+  * id : UUID <<PK>>
+  --
+  pedido_id : UUID <<FK>>
+  produto_id : UUID <<FK>>
+  quantidade : INTEGER
+  preco_unitario : NUMERIC(10,2)
+}
+
+entity "PAGAMENTO" as pagamento {
+  * id : UUID <<PK>>
+  --
+  pedido_id : UUID <<FK>>
+  provedor : VARCHAR
+  status : ENUM
+  valor : NUMERIC(10,2)
+  payload : JSONB
+}
+
+entity "ESTOQUE_ITEM" as estoque_item {
+  * id : UUID <<PK>>
+  --
+  unidade_id : UUID <<FK>>
+  produto_id : UUID <<FK>>
+  saldo : INTEGER
+}
+
+entity "PONTOS_FIDELIDADE" as pontos {
+  * id : UUID <<PK>>
+  --
+  cliente_id : UUID <<FK>>
+  pedido_id : UUID <<FK>>
+  pontos : INTEGER
+  tipo : ENUM
+}
+
+entity "CONSENTIMENTO" as consentimento {
+  * id : UUID <<PK>>
+  --
+  cliente_id : UUID <<FK>>
+  finalidade : VARCHAR
+  aceito : BOOLEAN
+  criado_em : TIMESTAMP
+}
+
+entity "AUDITORIA_LOG" as auditoria {
+  * id : UUID <<PK>>
+  --
+  usuario_id : UUID <<FK>>
+  acao : VARCHAR
+  entidade : VARCHAR
+  entidade_id : UUID
+  payload : JSONB
+}
+
+usuario ||--o{ pedido
+usuario ||--o{ pontos
+usuario ||--o{ consentimento
+usuario ||--o{ auditoria
+
+unidade ||--o{ cardapio_item
+unidade ||--o{ pedido
+unidade ||--o{ estoque_item
+
+produto ||--o{ cardapio_item
+produto ||--o{ item_pedido
+produto ||--o{ estoque_item
+
+pedido ||--|{ item_pedido
+pedido ||--o| pagamento
+pedido ||--o{ pontos
+@enduml

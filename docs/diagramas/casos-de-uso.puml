@@ -1,0 +1,61 @@
+@startuml CasosDeUso_RaizesDoNordeste
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam shadowing false
+
+actor "Cliente" as CL
+actor "Atendente" as AT
+actor "Cozinheiro" as CZ
+actor "Gerente da\nUnidade" as GR
+actor "Matriz /\nFranqueadora" as MT
+actor "Sistema de Pagamento\nExterno" as PG <<external>>
+
+rectangle "Raízes do Nordeste — API" {
+  usecase "UC01\nAutenticar" as UC01
+  usecase "UC02\nGerenciar unidades" as UC02
+  usecase "UC03\nGerenciar produtos" as UC03
+  usecase "UC04\nConfigurar cardápio\nda unidade" as UC04
+  usecase "UC05\nConsultar cardápio" as UC05
+  usecase "UC06\nRegistrar pedido" as UC06
+  usecase "UC07\nAcompanhar status\ndo pedido" as UC07
+  usecase "UC08\nAtualizar status\n(preparo/pronto)" as UC08
+  usecase "UC09\nSolicitar pagamento" as UC09
+  usecase "UC10\nReceber confirmação\nde pagamento" as UC10
+  usecase "UC11\nGerenciar estoque local" as UC11
+  usecase "UC12\nConsultar relatórios" as UC12
+  usecase "UC13\nAuditar operações\nsensíveis" as UC13
+  usecase "UC14\nAcumular / Resgatar\npontos" as UC14
+  usecase "UC15\nRegistrar consentimento\n(LGPD)" as UC15
+}
+
+CL --> UC01
+CL --> UC05
+CL --> UC06
+CL --> UC07
+CL --> UC14
+CL --> UC15
+
+AT --> UC01
+AT --> UC06
+
+CZ --> UC01
+CZ --> UC08
+
+GR --> UC01
+GR --> UC04
+GR --> UC08
+GR --> UC11
+GR --> UC12
+
+MT --> UC01
+MT --> UC02
+MT --> UC03
+MT --> UC12
+MT --> UC13
+
+UC06 ..> UC09 : <<include>>
+UC09 --> PG
+PG --> UC10
+UC10 ..> UC07 : <<include>>
+@enduml

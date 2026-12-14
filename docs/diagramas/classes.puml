@@ -1,0 +1,163 @@
+@startuml Classes_RaizesDoNordeste
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam nodesep 60
+skinparam ranksep 60
+
+enum Perfil {
+  CLIENTE
+  ATENDENTE
+  COZINHEIRO
+  GERENTE
+  MATRIZ
+}
+
+enum TipoCozinha {
+  COMPLETA
+  REDUZIDA
+}
+
+enum Canal {
+  APP
+  TOTEM
+  BALCAO
+  PICKUP
+}
+
+enum StatusPedido {
+  RECEBIDO
+  AGUARDANDO_PAGAMENTO
+  EM_PREPARO
+  PRONTO
+  ENTREGUE
+  CANCELADO
+}
+
+enum StatusPagamento {
+  PENDENTE
+  CONFIRMADO
+  RECUSADO
+  ESTORNADO
+}
+
+enum TipoMovimento {
+  CREDITO
+  DEBITO
+}
+
+class Usuario {
+  - id : UUID
+  - nome : String
+  - email : String
+  - senha_hash : String
+  - perfil : Perfil
+  - ativo : Boolean
+  - criado_em : DateTime
+}
+
+class Unidade {
+  - id : UUID
+  - nome : String
+  - endereco : String
+  - regiao : String
+  - tipo_cozinha : TipoCozinha
+  - horario : String
+  - ativo : Boolean
+}
+
+class Produto {
+  - id : UUID
+  - nome : String
+  - descricao : String
+  - categoria : String
+  - preco_base : Decimal
+  - sazonal : Boolean
+  - periodo_inicio : Date
+  - periodo_fim : Date
+  - variacao_regional : String
+  - ativo : Boolean
+}
+
+class CardapioItem {
+  - id : UUID
+  - preco_local : Decimal
+  - disponivel : Boolean
+}
+
+class Pedido {
+  - id : UUID
+  - canal : Canal
+  - status : StatusPedido
+  - total : Decimal
+  - criado_em : DateTime
+  - atualizado_em : DateTime
+}
+
+class ItemPedido {
+  - id : UUID
+  - quantidade : Integer
+  - preco_unitario : Decimal
+  - subtotal : Decimal
+}
+
+class Pagamento {
+  - id : UUID
+  - provedor : String
+  - status : StatusPagamento
+  - valor : Decimal
+  - payload : JSONB
+  - criado_em : DateTime
+}
+
+class EstoqueItem {
+  - id : UUID
+  - saldo : Integer
+}
+
+class PontosFidelidade {
+  - id : UUID
+  - pontos : Integer
+  - tipo : TipoMovimento
+  - criado_em : DateTime
+}
+
+class Consentimento {
+  - id : UUID
+  - finalidade : String
+  - aceito : Boolean
+  - criado_em : DateTime
+}
+
+class AuditoriaLog {
+  - id : UUID
+  - acao : String
+  - entidade : String
+  - entidade_id : UUID
+  - payload : JSONB
+  - criado_em : DateTime
+}
+
+Usuario "1" --> "*" Pedido : realiza
+Usuario "1" --> "*" PontosFidelidade : possui
+Usuario "1" --> "*" Consentimento : registra
+Usuario "1" --> "*" AuditoriaLog : autor
+
+Unidade "1" --> "*" CardapioItem
+Unidade "1" --> "*" Pedido : atende
+Unidade "1" --> "*" EstoqueItem : controla
+
+Produto "1" --> "*" CardapioItem : ofertado
+Produto "1" --> "*" ItemPedido : composto
+Produto "1" --> "*" EstoqueItem : estocado
+
+Pedido "1" *-- "1..*" ItemPedido : contém
+Pedido "1" --> "0..1" Pagamento : gera
+Pedido "1" --> "*" PontosFidelidade : credita
+
+Usuario --> Perfil
+Unidade --> TipoCozinha
+Pedido --> Canal
+Pedido --> StatusPedido
+Pagamento --> StatusPagamento
+PontosFidelidade --> TipoMovimento
+@enduml
