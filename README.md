@@ -45,7 +45,7 @@ Com o projeto em execução, acesse:
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/SEU_USUARIO/raizes-do-nordeste-api.git
+git clone https://github.com/rafqel/raizes-do-nordeste-api.git
 cd raizes-do-nordeste-api
 
 # 2. Configure as variáveis de ambiente
