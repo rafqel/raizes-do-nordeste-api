@@ -43,15 +43,17 @@ Com o projeto em execução, acesse:
 
 ### Passos
 
-1. Clone o repositório:
-   git clone https://github.com/rafqel/raizes-do-nordeste-api.git
-   cd raizes-do-nordeste-api
+```bash
+# 1. Clone o repositório
+git clone https://github.com/SEU_USUARIO/raizes-do-nordeste-api.git
+cd raizes-do-nordeste-api
 
-2. Configure as variáveis de ambiente:
-   cp .env.example .env
+# 2. Configure as variáveis de ambiente
+cp .env.example .env
 
-3. Suba os containers:
-   docker compose up --build
+# 3. Suba os containers
+docker compose up --build
+```
 
 A API ficará disponível em http://localhost:8000.
 
@@ -67,17 +69,19 @@ A API ficará disponível em http://localhost:8000.
 
 ## 📂 Estrutura do projeto
 
+```text
 app/
-├── core/ # config, database, security, dependencies
+├── core/           # config, database, security, dependencies
 ├── modules/
-│ ├── auth/ # usuários, login, JWT
-│ ├── unidades/
-│ ├── produtos/
-│ ├── cardapio/
-│ ├── pedidos/
-│ └── pagamentos/
+│   ├── auth/       # usuários, login, JWT
+│   ├── unidades/   # lojas da rede
+│   ├── produtos/   # catálogo central
+│   ├── cardapio/   # produtos por unidade e filtro sazonal
+│   ├── pedidos/    # pedidos e máquina de estados
+│   └── pagamentos/ # solicitação e webhook de pagamento
 docs/
-└── diagramas/ # diagramas PlantUML (casos de uso, classes, DER)
+└── diagramas/      # arquivos PlantUML e PNG (casos de uso, classes, DER)
+```
 
 ## 📊 Diagramas
 
