@@ -96,6 +96,38 @@
           "response": []
         },
         {
+          "name": "E-mail duplicado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Fulano 3\",\n  \"email\": \"rafael@teste.com\",\n  \"senha\": \"senha321\",\n  \"perfil\": \"CLIENTE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
           "name": "Registrar MATRIZ",
           "request": {
             "method": "POST",
@@ -256,6 +288,56 @@
                 {
                   "key": "password",
                   "value": "senha123"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Incorreto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const res = pm.response.json();",
+                  "  pm.collectionVariables.set('token', res.access_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "matriz@raizes.com"
+                },
+                {
+                  "key": "password",
+                  "value": "senha_errada"
                 }
               ]
             },
@@ -650,7 +732,7 @@
           "response": []
         },
         {
-          "name": "Transição Inválida (deve dar 409)",
+          "name": "Transição Inválida (409)",
           "request": {
             "method": "PATCH",
             "header": [
@@ -665,7 +747,12 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{ \"status\": \"EM_PREPARO\" }"
+              "raw": "{ \"status\": \"EM_PREPARO\" }",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/pedidos/{{pedido_id}}/status",
