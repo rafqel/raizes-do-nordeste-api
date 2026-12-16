@@ -50,7 +50,8 @@ Neste MVP, os casos de uso são orquestrados pelos routers do FastAPI diretament
 Com o projeto em execução, acesse:
 
 - Swagger UI: http://localhost:8000/docs
-- OpenAPI JSON: http://localhost:8000/openapi.json
+- Contrato OpenAPI: [`docs/openapi.json`](docs/openapi.json)
+- Coleção Postman: [`docs/raizes-do-nordeste.postman_collection.json`](docs/raizes-do-nordeste.postman_collection.json)
 
 ## Como executar
 
@@ -73,6 +74,30 @@ docker compose up --build
 ```
 
 A API ficará disponível em http://localhost:8000.
+
+## 🔌 Endpoints principais
+
+A documentação completa e interativa fica em `http://localhost:8000/docs` com o projeto rodando. O contrato OpenAPI também está salvo em [`docs/openapi.json`](docs/openapi.json).
+
+| Módulo | Método | Rota | Acesso | Descrição |
+|---|---|---|---|---|
+| Infra | GET | `/health` | Público | Verifica API e conexão com o banco |
+| Auth | POST | `/auth/register` | Público | Cadastra usuário (CLIENTE, MATRIZ etc.) |
+| Auth | POST | `/auth/login` | Público | Login via formulário (`x-www-form-urlencoded`), retorna JWT |
+| Unidades | POST | `/unidades/` | MATRIZ | Cria unidade |
+| Unidades | GET | `/unidades/` | Autenticado | Lista unidades ativas |
+| Unidades | GET | `/unidades/{id}` | Autenticado | Detalha uma unidade |
+| Unidades | PATCH | `/unidades/{id}` | MATRIZ | Atualiza dados da unidade |
+| Produtos | POST | `/produtos/` | MATRIZ | Cria produto (normal ou sazonal) |
+| Produtos | GET | `/produtos/` | Autenticado | Lista produtos ativos |
+| Cardápio | POST | `/unidades/{id}/cardapio/` | MATRIZ, GERENTE | Vincula produto à loja com preço local |
+| Cardápio | GET | `/unidades/{id}/cardapio/` | Autenticado | Consulta cardápio com filtro de sazonalidade |
+| Pedidos | POST | `/pedidos/` | CLIENTE, ATENDENTE | Cria pedido multi-canal |
+| Pedidos | GET | `/pedidos/` | Autenticado | Lista pedidos (CLIENTE vê só os próprios) |
+| Pedidos | GET | `/pedidos/{id}` | Autenticado | Detalha pedido com checagem de dono |
+| Pedidos | PATCH | `/pedidos/{id}/status` | COZINHEIRO, GERENTE, MATRIZ | Avança status pela máquina de estados |
+| Pagamentos | POST | `/pedidos/{id}/pagamento` | CLIENTE, ATENDENTE | Solicita pagamento ao provedor simulado |
+| Pagamentos | POST | `/webhooks/pagamento` | Público (simulado) | Recebe confirmação/recusa do pagamento |
 
 ## 🪪 Perfis de usuário
 
