@@ -1,5 +1,22 @@
 # 🌵 Raízes do Nordeste — API Back-end
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/FastAPI-0.110+-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/SQLAlchemy-2.x-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white" alt="SQLAlchemy">
+  <img src="https://img.shields.io/badge/Pydantic-v2-E92063?style=for-the-badge&logo=pydantic&logoColor=white" alt="Pydantic">
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/JWT-Bcrypt-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white" alt="JWT">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/github/v/release/rafqel/raizes-do-nordeste-api?style=flat-square&color=yellow" alt="Release">
+  <img src="https://img.shields.io/github/last-commit/rafqel/raizes-do-nordeste-api?style=flat-square&color=orange" alt="Last Commit">
+  <img src="https://img.shields.io/github/repo-size/rafqel/raizes-do-nordeste-api?style=flat-square&color=blueviolet" alt="Repo Size">
+  <img src="https://img.shields.io/badge/license-academic-lightgrey?style=flat-square" alt="Licença">
+</p>
+
 API REST desenvolvida em **Python + FastAPI + PostgreSQL** para o estudo de caso da rede de franquias **Raízes do Nordeste**, como parte do Projeto Multidisciplinar (UNINTER).
 
 ## 📦 Escopo do MVP
