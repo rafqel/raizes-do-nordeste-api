@@ -112,17 +112,27 @@ A documentação completa e interativa fica em `http://localhost:8000/docs` com 
 ## 📂 Estrutura do projeto
 
 ```text
-app/
-├── core/           # config, database, security, dependencies
-├── modules/
-│   ├── auth/       # usuários, login, JWT
-│   ├── unidades/   # lojas da rede
-│   ├── produtos/   # catálogo central
-│   ├── cardapio/   # produtos por unidade e filtro sazonal
-│   ├── pedidos/    # pedidos e máquina de estados
-│   └── pagamentos/ # solicitação e webhook de pagamento
-docs/
-└── diagramas/      # arquivos PlantUML e PNG (casos de uso, classes, DER)
+raizes-do-nordeste-api/
+├── app/
+│   ├── core/           # config, database, security, dependencies
+│   └── modules/
+│       ├── auth/       # usuários, login, JWT
+│       ├── unidades/   # lojas da rede
+│       ├── produtos/   # catálogo central
+│       ├── cardapio/   # produtos por unidade e filtro sazonal
+│       ├── pedidos/    # pedidos e máquina de estados
+│       └── pagamentos/ # solicitação e webhook de pagamento
+├── docs/
+│   ├── diagramas/      # arquivos PlantUML e PNG (casos de uso, classes, DER)
+│   ├── evidencias/     # prints das execuções no Postman
+│   ├── openapi.json    # contrato OpenAPI exportado
+│   └── raizes-do-nordeste.postman_collection.json
+├── .env.example
+├── .gitignore
+├── docker-compose.yml
+├── Dockerfile
+├── pyproject.toml
+└── README.md
 ```
 
 ## 📊 Diagramas
